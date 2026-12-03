@@ -240,7 +240,7 @@ function Work() {
   const [open, setOpen] = useState(software[0].id)
   return (
     <section id="work" className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
-      <Heading title="Work" lead="Eleven products, from my first Android apps to the platform I founded. Choose one to see what it does." />
+      <Heading title="Work" lead="From my first Android apps to the platform I founded. Choose one to see what it does." />
       <div className="grid gap-8 md:grid-cols-[0.9fr_1.1fr] md:gap-12">
         <ul className="border-t-2 border-navy">
           {software.map((p) => {

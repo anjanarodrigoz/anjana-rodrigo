@@ -7,7 +7,7 @@
 export const profile = {
   name: "Anjana Rodrigo",
   tagline: "Engineering Ideas Into Digital Reality.",
-  roles: "Founder of MineBook | CTO @ Starloge | Mining Engineer",
+  roles: "Founder of MineBook | Founder of Sperock | Mining Engineer",
   intro:
     "I build intelligent software solutions that transform manual processes into streamlined digital platforms, combining engineering knowledge, software development, and emerging AI technologies.",
   email: "anjanarodrigoz@gmail.com",
@@ -102,26 +102,6 @@ export const software: SoftwareProject[] = [
     who: "Mine managers and site supervisors",
     does: ["Connects the whole mine: pit, fleet, crew and workshop", "Keeps workforce, shifts and equipment in one place", "Records downtime and why it happened", "Turns the shift log into daily reports and plans"],
     url: "https://minebook.lk/",
-  },
-  {
-    id: "fleet-dispatch",
-    action: "Select it to rebalance the fleet",
-    title: "Fleet Dispatch",
-    meta: "Mining Systems | 2023",
-    line: "Live fleet allocation, route intelligence, and operational job coordination.",
-    device: "web",
-    who: "Dispatchers running the haul fleet",
-    does: ["Assigns trucks to shovels and dump points", "Shows routes and truck status live", "Coordinates jobs across the shift"],
-  },
-  {
-    id: "blast-pattern",
-    action: "Select it to fire the pattern",
-    title: "Blast Pattern Design",
-    meta: "Mobile | Mining Design | 2024",
-    line: "A field-ready tool for configuring blast-hole geometry, validating safety parameters, and exporting production patterns.",
-    device: "mobile",
-    who: "Drill and blast engineers",
-    does: ["Sets burden, spacing and hole geometry", "Checks the design against safety parameters", "Exports the pattern for production"],
   },
   {
     id: "acorn-travel",
@@ -245,8 +225,8 @@ export const experience: Role[] = [
     id: "starloge",
     role: "Chief Technology Officer",
     org: "Starloge (Pvt) Ltd",
-    period: "Apr 2026 - Present",
-    line: "Designing, developing and adding features to business digitalisation products.",
+    period: "Apr - Nov 2026",
+    line: "Designed, developed and added features to business digitalisation products.",
     points: [
       "Laundry management",
       "Salon management",
@@ -256,6 +236,14 @@ export const experience: Role[] = [
       "Many other B2B products",
     ],
     place: "tower",
+  },
+  {
+    id: "sperock",
+    role: "Founder",
+    org: "Sperock",
+    period: "2026 - Present",
+    line: "Founded Sperock, my new company.",
+    place: "office",
   },
 ]
 

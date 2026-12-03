@@ -5,12 +5,12 @@ import "./globals.css"
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.anjanarodrigo.com"),
-  title: "Anjana Rodrigo | Founder of MineBook | CTO @ Starloge | Mining Engineer",
+  title: "Anjana Rodrigo | Founder of MineBook | Founder of Sperock | Mining Engineer",
   description:
-    "Portfolio of Anjana Rodrigo: founder of MineBook, CTO at Starloge and mining engineer. Projects, experience and published IEEE research.",
+    "Portfolio of Anjana Rodrigo: founder of MineBook and Sperock, and mining engineer. Projects, experience and published IEEE research.",
   openGraph: {
     title: "Anjana Rodrigo | Engineering Ideas Into Digital Reality",
-    description: "Founder of MineBook, CTO at Starloge and mining engineer. Projects, experience and published IEEE research.",
+    description: "Founder of MineBook and Sperock, and mining engineer. Projects, experience and published IEEE research.",
     images: ["/assets/brand/cover.jpg"],
     type: "website",
   },
