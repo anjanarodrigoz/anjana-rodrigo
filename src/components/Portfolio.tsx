@@ -1,6 +1,7 @@
 "use client"
 
 import { ArrowUpRight, Check, Github, Globe, Linkedin, Mail, MessageCircle, Monitor, Pause, Play, Smartphone, Youtube } from "lucide-react"
+import type React from "react"
 import { useEffect, useRef, useState } from "react"
 
 import { about, experience, profile, research, software, softwareStack } from "@/lib/content"
@@ -120,6 +121,72 @@ function Stack() {
         ))}
       </ul>
     </div>
+  )
+}
+
+function Chip({ children }: { children: React.ReactNode }) {
+  return <p className="inline-flex items-center gap-2 self-start rounded-full bg-cream px-3 py-1.5 text-[13px] font-semibold text-navy">{children}</p>
+}
+
+/** Three live cards: what he does now, the path so far, and the channel. */
+function Glance() {
+  const now = experience.filter((r) => r.period.includes("Present"))
+  const path = [...experience, ...experience]
+  return (
+    <section aria-label="At a glance" className="mx-auto grid max-w-6xl gap-5 px-5 pt-14 sm:px-8 sm:pt-20 md:grid-cols-3">
+      <div className="bento flex flex-col p-6">
+        <Chip>
+          <span className="relative grid h-2.5 w-2.5 place-items-center">
+            <span className="halo absolute inset-0 rounded-full bg-[#2fb457]" />
+            <span className="relative h-2.5 w-2.5 rounded-full bg-[#2fb457]" />
+          </span>
+          Now
+        </Chip>
+        <ul className="mt-5 space-y-5">
+          {now.map((r) => (
+            <li key={r.id}>
+              <p className="font-display text-2xl font-extrabold tracking-tight text-navy">{r.role}</p>
+              <p className="font-semibold text-orange">{r.org}</p>
+              <p className="mt-1 text-[15px] leading-relaxed text-ink/70">{r.line}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="bento drift-box p-6">
+        <Chip>Experience</Chip>
+        <div className="fade-y mt-3 h-64 overflow-hidden" aria-hidden>
+          <ul className="drift relative ml-1.5 border-l-[1.5px] border-navy/70">
+            {path.map((r, i) => (
+              <li key={i} className="relative py-3 pl-5">
+                <span className="absolute -left-[5px] top-[1.15rem] h-[9px] w-[9px] rounded-full bg-navy" />
+                <p className="text-[15px] font-semibold leading-snug text-navy">{r.role}</p>
+                <p className="text-sm text-ink/60">
+                  {r.org.split(" | ")[0]} | {r.period}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <a href="#experience" className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-navy underline-offset-4 hover:underline">
+          See all {experience.length} roles
+        </a>
+      </div>
+      <a href={profile.youtube} target="_blank" rel="noreferrer" className="bento group flex flex-col overflow-hidden">
+        <div className="p-6 pb-4">
+          <Chip>
+            <Youtube className="h-4 w-4" />
+            YouTube
+          </Chip>
+          <p className="mt-4 font-display text-2xl font-extrabold tracking-tight text-navy">Experiments, ideas and things I build</p>
+          <p className="mt-2 text-[15px] leading-relaxed text-ink/70">Technology, AI, engineering and creative projects, in short videos.</p>
+        </div>
+        <div className="banner relative mt-auto flex items-center gap-4 px-6 py-5">
+          <img src="/assets/brand/profile.jpg" alt="" width={56} height={56} loading="lazy" className="h-14 w-14 rounded-full ring-2 ring-navy" />
+          <span className="font-display text-lg font-extrabold text-navy">@anjanarodrigoz</span>
+          <ArrowUpRight className="ml-auto h-5 w-5 text-navy transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        </div>
+      </a>
+    </section>
   )
 }
 
@@ -381,10 +448,13 @@ function Contact() {
   return (
     <section id="contact" className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
       <img src="/assets/brand/cover-wide.jpg" alt="Anjana Rodrigo channel banner" width={2048} height={492} loading="lazy" className="w-full rounded-[1.5rem] sm:rounded-[2rem]" />
-      <div className="mt-12 grid gap-10 md:grid-cols-[1fr_1.1fr] md:gap-14">
-        <div>
-          <h2 className="font-display text-4xl font-extrabold tracking-tight text-navy sm:text-6xl">Let&apos;s build something useful.</h2>
-          <p className="mt-5 max-w-md text-lg leading-relaxed text-ink/75">Tell me about the process you want to turn into software. I reply fastest on WhatsApp and email.</p>
+      <div className="mt-8 grid items-stretch gap-8 md:grid-cols-[1.25fr_1fr] md:gap-10">
+        <div className="gradient-card on-dark flex flex-col items-start justify-center rounded-[2rem] p-8 sm:p-12">
+          <h2 className="wordmark text-[clamp(2.4rem,5vw,3.6rem)]">Let&apos;s build something useful.</h2>
+          <p className="mt-5 max-w-md text-lg leading-relaxed text-navy">Tell me about the process you want to turn into software. I reply fastest on WhatsApp and email.</p>
+          <a href={`mailto:${profile.email}`} className={`${btn} mt-7 bg-navy text-cream shadow-[0_12px_24px_-8px_rgba(0,22,77,0.7)]`}>
+            Email me
+          </a>
         </div>
         <ul className="border-t-2 border-navy">
           {links.map((l) => (
@@ -415,6 +485,7 @@ export default function Portfolio() {
       <main>
         <Hero />
         <Stack />
+        <Glance />
         <Work />
         <Experience />
         <Research />

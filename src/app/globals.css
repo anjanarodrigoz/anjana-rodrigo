@@ -171,6 +171,75 @@ section[id] {
   animation: swap 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
+/* Moving gradient card, after the MotionSites "FAQ CTA" design, in the brand colours. */
+@property --g-x1 { syntax: "<percentage>"; inherits: false; initial-value: 10%; }
+@property --g-y1 { syntax: "<percentage>"; inherits: false; initial-value: 10%; }
+@property --g-x2 { syntax: "<percentage>"; inherits: false; initial-value: 90%; }
+@property --g-y2 { syntax: "<percentage>"; inherits: false; initial-value: 10%; }
+@property --g-x3 { syntax: "<percentage>"; inherits: false; initial-value: 10%; }
+@property --g-y3 { syntax: "<percentage>"; inherits: false; initial-value: 90%; }
+@property --g-x4 { syntax: "<percentage>"; inherits: false; initial-value: 90%; }
+@property --g-y4 { syntax: "<percentage>"; inherits: false; initial-value: 90%; }
+@property --g-s1 { syntax: "<percentage>"; inherits: false; initial-value: 55%; }
+@property --g-s2 { syntax: "<percentage>"; inherits: false; initial-value: 55%; }
+
+.gradient-card {
+  background-color: #fd5401;
+  background-image:
+    radial-gradient(circle at var(--g-x1) var(--g-y1), #ffb347 0, transparent var(--g-s1)),
+    radial-gradient(circle at var(--g-x2) var(--g-y2), #ff2e12 0, transparent var(--g-s2)),
+    radial-gradient(circle at var(--g-x3) var(--g-y3), #ff8a1f 0, transparent 60%),
+    radial-gradient(circle at var(--g-x4) var(--g-y4), #c2260a 0, transparent 55%);
+  animation:
+    g-blob1 9s ease-in-out infinite,
+    g-blob2 11s ease-in-out infinite,
+    g-blob3 10s ease-in-out infinite,
+    g-blob4 12s ease-in-out infinite,
+    g-size 7s ease-in-out infinite;
+}
+
+@keyframes g-blob1 {
+  0%, 100% { --g-x1: 5%; --g-y1: 5%; }
+  25% { --g-x1: 45%; --g-y1: 20%; }
+  50% { --g-x1: 30%; --g-y1: 55%; }
+  75% { --g-x1: 0%; --g-y1: 30%; }
+}
+@keyframes g-blob2 {
+  0%, 100% { --g-x2: 95%; --g-y2: 5%; }
+  33% { --g-x2: 55%; --g-y2: 35%; }
+  66% { --g-x2: 80%; --g-y2: 65%; }
+}
+@keyframes g-blob3 {
+  0%, 100% { --g-x3: 5%; --g-y3: 95%; }
+  40% { --g-x3: 45%; --g-y3: 65%; }
+  70% { --g-x3: 25%; --g-y3: 100%; }
+}
+@keyframes g-blob4 {
+  0%, 100% { --g-x4: 95%; --g-y4: 95%; }
+  30% { --g-x4: 60%; --g-y4: 70%; }
+  60% { --g-x4: 100%; --g-y4: 50%; }
+}
+@keyframes g-size {
+  0%, 100% { --g-s1: 45%; --g-s2: 50%; }
+  50% { --g-s1: 75%; --g-s2: 80%; }
+}
+
+/* Bento cards, after the MotionSites "Maya Lind Profile" design. */
+.bento {
+  border-radius: 1.5rem;
+  background: #fff9f0;
+  box-shadow: 0 0 0 1px rgba(0, 22, 77, 0.1), 0 14px 30px -18px rgba(0, 22, 77, 0.35);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.bento:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 0 1px rgba(0, 22, 77, 0.14), 0 22px 40px -18px rgba(0, 22, 77, 0.45);
+}
+.fade-y {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 18%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 18%, #000 82%, transparent 100%);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -183,7 +252,8 @@ section[id] {
   }
   .marquee,
   .drift,
-  .halo {
+  .halo,
+  .gradient-card {
     animation: none;
   }
 }
