@@ -16,6 +16,7 @@ export const profile = {
   whatsapp: "https://wa.me/94769809256",
   linkedin: "https://linkedin.com/in/anjana-rodrigo-a41539191",
   github: "https://github.com/anjanarodrigoz",
+  youtube: "https://www.youtube.com/@anjanarodrigoz",
 }
 
 export const minebook = {

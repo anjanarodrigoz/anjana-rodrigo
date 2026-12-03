@@ -3,51 +3,195 @@
 @tailwind utilities;
 
 html {
-  background: #f6f7f3;
+  background: #fff9f0;
+  scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
-  font-family: Inter, system-ui, sans-serif;
-  color: #202824;
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  color: #0b1433;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
 
 ::selection {
-  color: #f6f7f3;
-  background: #183f35;
+  color: #fdeed8;
+  background: #00164d;
 }
 
 :focus-visible {
-  outline: 2px solid #8daa91;
+  outline: 3px solid #00164d;
   outline-offset: 3px;
-  border-radius: 6px;
+  border-radius: 8px;
 }
 
-/* Soft reading gradient behind the text column; the world stays visible. */
-.scrim-light {
-  background: linear-gradient(90deg, rgba(246, 247, 243, 0.8) 0%, rgba(246, 247, 243, 0.45) 26%, rgba(246, 247, 243, 0) 46%);
+.on-dark :focus-visible {
+  outline-color: #fdeed8;
 }
 
-.scrim-dark {
-  background: linear-gradient(90deg, rgba(16, 44, 37, 0.8) 0%, rgba(16, 44, 37, 0.4) 26%, rgba(16, 44, 37, 0) 46%);
+section[id] {
+  scroll-margin-top: 5rem;
 }
 
-/* Phones use a solid bottom panel for text, so no gradient is needed. */
-@media (max-width: 639px) {
-  .scrim-light,
-  .scrim-dark {
-    background: none;
+/* The chunky outlined lettering of the channel art. */
+.wordmark {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.012em;
+  line-height: 1.04;
+  color: #fdeed8;
+  text-shadow:
+    0.035em 0.035em 0 #00164d,
+    -0.035em 0.035em 0 #00164d,
+    0.035em -0.035em 0 #00164d,
+    -0.035em -0.035em 0 #00164d,
+    0 0.05em 0 #00164d,
+    0.05em 0 0 #00164d,
+    -0.05em 0 0 #00164d,
+    0 -0.05em 0 #00164d,
+    0.07em 0.09em 0 #00164d;
+}
+
+.wordmark-navy {
+  color: #00164d;
+  text-shadow:
+    0.035em 0.035em 0 #fdeed8,
+    -0.035em 0.035em 0 #fdeed8,
+    0.035em -0.035em 0 #fdeed8,
+    -0.035em -0.035em 0 #fdeed8,
+    0 0.05em 0 #fdeed8,
+    0.05em 0 0 #fdeed8,
+    -0.05em 0 0 #fdeed8,
+    0 -0.05em 0 #fdeed8;
+}
+
+/* Halftone dots and sweeping bands, as on the channel banner. */
+.banner {
+  background-color: #fd5401;
+  background-image:
+    radial-gradient(circle at 100% 0%, rgba(255, 150, 60, 0.9) 0 1.6px, transparent 2px),
+    radial-gradient(120% 80% at -10% -20%, #ff7a1a 0 38%, transparent 38.2%),
+    radial-gradient(120% 90% at 115% 125%, #ff7a1a 0 36%, transparent 36.2%);
+  background-size:
+    14px 14px,
+    100% 100%,
+    100% 100%;
+}
+
+/* One load sequence for the hero. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
   }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pop {
+  0% {
+    opacity: 0;
+    transform: translateY(60px) scale(0.92);
+  }
+  70% {
+    transform: translateY(-6px) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  opacity: 0;
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+.pop {
+  opacity: 0;
+  animation: pop 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.25s forwards;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee {
+  animation: marquee 32s linear infinite;
+}
+
+@keyframes drift {
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+.drift {
+  animation: drift 26s linear infinite;
+}
+
+.drift-box:hover .drift,
+.marquee-box:hover .marquee {
+  animation-play-state: paused;
+}
+
+@keyframes halo {
+  from {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+.halo {
+  animation: halo 1.8s ease-out infinite;
+}
+
+@keyframes swap {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.swap {
+  animation: swap 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+  html {
+    scroll-behavior: auto;
   }
+  .rise,
+  .pop,
+  .swap {
+    animation: none;
+    opacity: 1;
+  }
+  .marquee,
+  .drift,
+  .halo {
+    animation: none;
+  }
+}
+
+/* Fade the portrait's own orange backdrop into the banner behind it. */
+.portrait {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 16%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 16%);
+  mask-composite: intersect;
 }
