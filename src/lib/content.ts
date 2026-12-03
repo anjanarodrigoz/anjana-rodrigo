@@ -38,9 +38,56 @@ export type SoftwareProject = {
   /** What it does, as short plain points. */
   does: string[]
   url?: string
+  /** Other places to follow the product. */
+  links?: { label: "LinkedIn" | "YouTube"; url: string }[]
 }
 
 export const software: SoftwareProject[] = [
+  {
+    id: "minebook",
+    action: "Select it to change shift",
+    title: "MineBook",
+    meta: "Founder | 2024 - Present",
+    line: "A connected operations platform for production, equipment, alerts and reporting.",
+    device: "web",
+    who: "Mine managers and site supervisors",
+    does: ["Connects the whole mine: pit, fleet, crew and workshop", "Keeps workforce, shifts and equipment in one place", "Records downtime and why it happened", "Turns the shift log into daily reports and plans"],
+    url: "https://minebook.lk/",
+    links: [
+      { label: "LinkedIn", url: "https://www.linkedin.com/company/mine-book" },
+      { label: "YouTube", url: "https://www.youtube.com/@mine-book" },
+    ],
+  },
+  {
+    id: "mis",
+    action: "Select it to switch to the next module",
+    title: "University LMS and MIS",
+    meta: "React | Redux | React Query",
+    line: "My first web application: a large-scale Management Information System for the University of Moratuwa.",
+    device: "web",
+    who: "Students, examiners, module coordinators and administrators",
+    does: [
+      "A student portal and an admin portal",
+      "Runs enrolment, marks, results and payments",
+      "Customisable for each degree programme",
+    ],
+  },
+  {
+    id: "restaurant",
+    action: "",
+    title: "Restora",
+    meta: "Restaurant POS | Flutter | A Sperock product",
+    line: "A restaurant POS for waiters, kitchen, cashiers and owners. A big milestone: migrated to Flutter, and now running in several restaurants in Sri Lanka.",
+    device: "mobile",
+    who: "Waiters, kitchen staff, cashiers and restaurant owners",
+    does: [
+      "Orders, billing, stock and reports",
+      "Runs on tablets and phones",
+      "Works in English and Sinhala",
+      "Started as a build for Zomato, now my own product",
+    ],
+    url: "https://restora.sperock.com/",
+  },
   {
     id: "melbourne-mover",
     action: "Select it to skip to the next step of a job",
@@ -59,16 +106,6 @@ export const software: SoftwareProject[] = [
     ],
   },
   {
-    id: "restaurant",
-    action: "Select it to send an order",
-    title: "Restaurant Management App",
-    meta: "Flutter | Live in Sri Lanka",
-    line: "A big milestone: migrated to Flutter, and now up and running in several restaurants in Sri Lanka.",
-    device: "mobile",
-    who: "Restaurant owners, managers and staff",
-    does: ["Migrated to Flutter", "Running in several restaurants in Sri Lanka right now", "Started as a build for Zomato, now my own product", "Manages the restaurant's data in one system"],
-  },
-  {
     id: "cycle-time",
     action: "Select it to skip to the next stage of the haul cycle",
     title: "Cycle Time Tracking",
@@ -77,31 +114,6 @@ export const software: SoftwareProject[] = [
     device: "mobile",
     who: "Site teams at INSEE",
     does: ["Records each stage of the haul cycle", "Shows where time is lost to queuing and delays"],
-  },
-  {
-    id: "mis",
-    action: "Select it to switch to the next module",
-    title: "University MIS",
-    meta: "React | Redux | React Query",
-    line: "My first web application: a large-scale Management Information System for the University of Moratuwa.",
-    device: "web",
-    who: "Students, examiners, module coordinators and administrators",
-    does: [
-      "A student portal and an admin portal",
-      "Runs enrolment, marks, results and payments",
-      "Customisable for each degree programme",
-    ],
-  },
-  {
-    id: "minebook",
-    action: "Select it to change shift",
-    title: "MineBook",
-    meta: "Founder | 2024 - Present",
-    line: "A connected operations platform for production, equipment, alerts and reporting.",
-    device: "web",
-    who: "Mine managers and site supervisors",
-    does: ["Connects the whole mine: pit, fleet, crew and workshop", "Keeps workforce, shifts and equipment in one place", "Records downtime and why it happened", "Turns the shift log into daily reports and plans"],
-    url: "https://minebook.lk/",
   },
   {
     id: "acorn-travel",
@@ -164,6 +176,8 @@ export type Role = {
   /** Specific things done in the role, shown as short points. */
   points?: string[]
   place: "studio" | "tunnel" | "university" | "office" | "mine" | "tower"
+  /** The organisation's website, where there is one. */
+  url?: string
 }
 
 /** Oldest first, so the path through the experience world runs forward in time. */
@@ -219,6 +233,7 @@ export const experience: Role[] = [
     org: "MineBook",
     period: "2024 - Present",
     line: "Founded and still building MineBook, connecting the pit, fleet, plant and office in one system.",
+    url: "https://minebook.lk/",
     place: "mine",
   },
   {
@@ -242,7 +257,8 @@ export const experience: Role[] = [
     role: "Founder",
     org: "Sperock",
     period: "2026 - Present",
-    line: "Founded Sperock, my new company.",
+    line: "A multidisciplinary engineering and technology company. We turn complex challenges into digital systems, engineered processes and automation.",
+    url: "https://www.sperock.com/",
     place: "office",
   },
 ]
@@ -277,3 +293,11 @@ export const about = {
     "Engineers Australia Associate Member | Since 2024",
   ],
 }
+
+/** Videos from the YouTube channel. Posters are saved in public/assets/videos. */
+export const videos: { id: string; title: string; poster: string; tall: boolean }[] = [
+  { id: "oKk9WsxZbyc", title: "Flutter desktop POS application", poster: "/assets/videos/pos.jpg", tall: false },
+  { id: "9upvMspAF1A", title: "Crumble Cookie website in 3D", poster: "/assets/videos/cookie.jpg", tall: true },
+  { id: "ot2RAcW7TRI", title: "Hotzy 3D web reel", poster: "/assets/videos/hotzy.jpg", tall: true },
+  { id: "MVsFurQGJdM", title: "Flutter mobile app with clean architecture", poster: "/assets/videos/flutter.jpg", tall: true },
+]
